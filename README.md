@@ -16,7 +16,7 @@ tags:
   - audio
 ---
 
-# Speak & Spell Neural (`speaknspell_mitch`, e274)
+# Speak & Spell Raw (`speaknspell_mitch`, e274)
 
 [Русская версия (README_RU.md)](README_RU.md)
 
@@ -24,7 +24,7 @@ tags:
 
 An offline neural Text-to-Speech (TTS) model built on **Piper VITS**, recreating the timbre and cadence of the original **Texas Instruments Speak & Spell** speech synthesizer (Mitch voice / original English cartridges). Unlike ROM emulators or sample libraries, this model synthesizes **arbitrary English text**, including words outside the original hardware vocabulary.
 
-The model outputs a clean neural audio signal (22,050 Hz, mono), designed to work either standalone or paired with a **TMS5100** chip and speaker-enclosure DSP emulation (including inside the **SPEAK & SPELL NEURAL** VST3 plugin and mobile wrapper).
+The model outputs a clean neural audio signal (22,050 Hz, mono), designed to work either standalone or paired with a **TMS5100** chip and speaker-enclosure DSP emulation (including inside the **SPEAK & SPELL RAW** VST3 plugin and mobile wrapper).
 
 ## Audio Samples
 
@@ -92,7 +92,7 @@ In A/B benchmark runs (`test_fp32_clean.wav` — 7.13 s vs. `test_int8_clean.wav
 Place `speaknspell_mitch_int8.onnx` and `speaknspell_mitch_int8.onnx.json` in the same directory:
 
 ```bash
-echo "Hello, welcome to Speak and Spell Neural." | piper \
+echo "Hello, welcome to Speak and Spell Raw." | piper \
   --model models/speaknspell_mitch_int8.onnx \
   --output_file output.wav
 ```
@@ -141,7 +141,7 @@ The model is intentionally trained to output a **clean 22,050 Hz signal** withou
 
 1. **Neural synthesis (NN):** ONNX Runtime generates clean speech from text (pipeline reference latency: **~140 ms**).
 2. **Post-processing (DSP):** A dedicated **TMS5100** chip and speaker-enclosure emulation stage (reference latency: **~9 ms**, 44,100 Hz / 16-bit output in DAW) adds the signature bandpass coloration, resonance, and vintage grit.
-3. **Integration:** The full chain is packaged into an offline **VST3 plugin** for DAWs and the **SPEAK & SPELL NEURAL** mobile wrapper.
+3. **Integration:** The full chain is packaged into an offline **VST3 plugin** for DAWs and the **SPEAK & SPELL RAW** mobile wrapper.
 
 ## Limitations & Notes
 
