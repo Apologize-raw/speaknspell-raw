@@ -121,4 +121,4 @@ with wave.open("output.wav", "wb") as wav_file:
 - **Пунктуация:** запятые, точки и вопросительные знаки реально влияют на паузы и контур интонации.
 - **Дисклеймер:** Texas Instruments и Speak & Spell являются товарными знаками Texas Instruments Incorporated. Проект является независимой фанатской и исследовательской разработкой и не аффилирован с Texas Instruments.
 - **Лицензия:** [MIT](LICENSE)
-- **Автор:** [Apologize-raw](https://github.com/Apologize-raw) (`[@Apologize_raw](https://t.me/Apologize_Raw)`)
+- **Автор:** [Apologize-raw](https://github.com/Apologize-raw) ([@Apologize_raw](https://t.me/Apologize_Raw))

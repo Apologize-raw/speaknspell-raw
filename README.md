@@ -149,4 +149,4 @@ The model is intentionally trained to output a **clean 22,050 Hz signal** withou
 - **Punctuation:** Commas, periods, and question marks actively shape pauses and intonation contours.
 - **Disclaimer:** Texas Instruments and Speak & Spell are trademarks of Texas Instruments Incorporated. This is an independent, unofficial fan and research project not affiliated with or endorsed by Texas Instruments.
 - **License:** [MIT](LICENSE)
-- **Author:** [Apologize-raw](https://github.com/Apologize-raw) (`[@Apologize_raw](https://t.me/Apologize_Raw)`)
+- **Author:** [Apologize-raw](https://github.com/Apologize-raw) ([@Apologize_raw](https://t.me/Apologize_Raw))
