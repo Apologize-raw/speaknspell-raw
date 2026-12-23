@@ -1,63 +1,93 @@
+---
+language:
+  - en
+license: mit
+pipeline_tag: text-to-speech
+tags:
+  - piper
+  - vits
+  - tts
+  - onnx
+  - speech-synthesis
+  - speak-and-spell
+  - tms5100
+  - retro
+  - sound-design
+  - audio
+---
+
 # Speak & Spell Neural (`speaknspell_mitch`, e274)
 
-Оффлайн-нейросетевая модель синтеза речи (TTS) на базе **Piper VITS**, воспроизводящая тембр и интонацию оригинального синтезатора речи **Texas Instruments Speak & Spell** (голос Mitch / оригинальные англоязычные картриджи). В отличие от ROM-эмуляторов и сэмплерных библиотек, модель озвучивает **произвольный английский текст**, включая слова вне оригинального словаря устройства.
+[Русская версия (README_RU.md)](README_RU.md)
 
-Модель выдаёт «чистый» нейросетевой сигнал (22 050 Гц, моно), рассчитанный на использование как самостоятельно, так и в связке с DSP-эмуляцией чипа и динамика **TMS5100** (в том числе внутри VST3-плагина **SPEAK & SPELL NEURAL** и мобильной оболочки).
+An offline neural Text-to-Speech (TTS) model built on **Piper VITS**, recreating the timbre and cadence of the original **Texas Instruments Speak & Spell** speech synthesizer (Mitch voice / original English cartridges). Unlike ROM emulators or sample libraries, this model synthesizes **arbitrary English text**, including words outside the original hardware vocabulary.
 
-## Состав файлов модели
+The model outputs a clean neural audio signal (22,050 Hz, mono), designed to work either standalone or paired with a **TMS5100** chip and speaker-enclosure DSP emulation (including inside the **SPEAK & SPELL NEURAL** VST3 plugin and mobile wrapper).
 
-| Файл | Назначение | Размер / статус |
+## Audio Samples
+
+| Sample | Description | Preview |
 | :--- | :--- | :--- |
-| `models/speaknspell_mitch_int8.onnx` | **Рекомендуемая продакшен-модель** (динамическое квантование INT8) | 20.74 МБ (21 743 570 байт) |
-| `models/speaknspell_mitch_int8.onnx.json` | Конфигурация Piper для INT8-модели | 5.84 КБ |
-| `models/speaknspell_mitch_fp32.onnx` | Полноразмерная эталонная модель (FP32) | 60.57 МБ (`e274`) |
-| `models/speaknspell_mitch_fp32.onnx.json` | Конфигурация Piper для FP32-модели | 5.84 КБ |
-| `models/speaknspell_config.json` | Базовый конфиг модели и статистика фонем датасета | 5.84 КБ |
-| `samples/` | Контрольные аудиопримеры (`apologize_fp32_clean.wav`, `test_fp32_clean.wav`, `test_int8_clean.wav`) | 22 050 Гц, моно WAV |
+| `samples/apologize_fp32_clean.wav` | Clean neural output (FP32) | <audio controls src="samples/apologize_fp32_clean.wav"></audio> |
+| `samples/test_fp32_clean.wav` | Benchmark phrase (FP32, 7.13 s) | <audio controls src="samples/test_fp32_clean.wav"></audio> |
+| `samples/test_int8_clean.wav` | Benchmark phrase (INT8, 7.17 s) | <audio controls src="samples/test_int8_clean.wav"></audio> |
 
-> Для DAW-плагинов, мобильных приложений и повседневного синтеза рекомендуется `speaknspell_mitch_int8.onnx`: она примерно в 3 раза легче FP32-версии при практически идентичном звучании.
+*(Note: Inline HTML `<audio>` players render natively on Hugging Face; on GitHub, click the filenames in `samples/` to download or preview.)*
 
-## Технические характеристики
+## Model Files
 
-| Параметр | Значение |
+| File | Purpose | Size / Status |
+| :--- | :--- | :--- |
+| `models/speaknspell_mitch_int8.onnx` | **Recommended production model** (dynamic INT8 quantization) | 20.74 MB (21,743,570 bytes) |
+| `models/speaknspell_mitch_int8.onnx.json` | Piper configuration for the INT8 model | 5.84 KB |
+| `models/speaknspell_mitch_fp32.onnx` | Full-precision reference model (FP32) | 60.57 MB (`e274`) |
+| `models/speaknspell_mitch_fp32.onnx.json` | Piper configuration for the FP32 model | 5.84 KB |
+| `models/speaknspell_config.json` | Base model config and dataset phoneme statistics | 5.84 KB |
+| `samples/` | Reference audio samples (`apologize_fp32_clean.wav`, `test_fp32_clean.wav`, `test_int8_clean.wav`) | 22,050 Hz, mono WAV |
+
+> For DAW plugins, mobile apps, and everyday synthesis, `speaknspell_mitch_int8.onnx` is recommended: it is roughly 3× smaller than the FP32 version with virtually identical audio quality.
+
+## Technical Specifications
+
+| Parameter | Value |
 | :--- | :--- |
-| Архитектура | Piper VITS (single-speaker) |
-| Версия формата Piper | `1.5.0` |
-| Чекпоинт релиза | Epoch 274 (`e274`) |
-| Язык и фонемайзер | English (`en-us`), `espeak` |
-| Частота дискретизации (clean) | 22 050 Гц, 16-bit PCM, моно |
+| Architecture | Piper VITS (single-speaker) |
+| Piper Format Version | `1.5.0` |
+| Release Checkpoint | Epoch 274 (`e274`) |
+| Language & Phonemizer | English (`en-us`), `espeak` |
+| Sample Rate (clean output) | 22,050 Hz, 16-bit PCM, mono |
 | `hop_length` | 256 |
-| Размер словаря символов (`num_symbols`) | 256 (166 активных записей в `phoneme_id_map`) |
-| Число дикторов (`num_speakers`) | 1 (`default_speaker_id: 0`) |
-| Параметры инференса по умолчанию | `noise_scale: 0.667`, `length_scale: 1.0`, `noise_w: 0.8` |
+| Symbol Vocabulary Size (`num_symbols`) | 256 (166 active entries in `phoneme_id_map`) |
+| Speaker Count (`num_speakers`) | 1 (`default_speaker_id: 0`) |
+| Default Inference Parameters | `noise_scale: 0.667`, `length_scale: 1.0`, `noise_w: 0.8` |
 
-## Обучение и датасет
+## Training & Dataset
 
-- **Пайплайн обучения:** fine-tuning архитектуры Piper VITS с тёплого старта (`en_US/ryan/medium`) и дистилляцией тембра через **Seed-VC** на **Kaggle (2×T4)**.
-- **Источники корпуса:** оригинальные англоязычные картриджи Speak & Spell + расширенный корпус под тембр TMS5100.
-- **Статистика корпуса (из `phoneme_counts`):**
-  - Всего фонемных токенов: **88 405**
-  - Уникальных фонем и маркеров: **52**
-  - Пробелы (границы слов): **9 150**
-  - Пунктуация: `,` — **2 844**, `.` — **1 880**, `?` — **200**, `!` — **92**
-  - Маркеры ударения и долготы: `ˈ` — **10 541**, `ˌ` — **716**, `ː` — **3 685**
+- **Training pipeline:** Fine-tuning Piper VITS from a warm start (`en_US/ryan/medium`) with timbre distillation via **Seed-VC** on **Kaggle (2×T4)**.
+- **Corpus sources:** Original English Speak & Spell cartridges + expanded corpus matched to the TMS5100 timbre.
+- **Corpus statistics (from `phoneme_counts`):**
+  - Total phoneme tokens: **88,405**
+  - Unique phonemes and markers: **52**
+  - Spaces (word boundaries): **9,150**
+  - Punctuation: `,` — **2,844**, `.` — **1,880**, `?` — **200**, `!` — **92**
+  - Stress and length markers: `ˈ` — **10,541**, `ˌ` — **716**, `ː` — **3,685**
 
-На эпохе `e274` модель демонстрирует стабильную генерализацию на новых фразах без признаков переобучения и артефактов зацикливания.
+At epoch `e274`, the model generalizes cleanly to unseen phrases without overfitting or looping artifacts.
 
-## Квантование (FP32 vs INT8)
+## Quantization (FP32 vs. INT8)
 
-При сжатии в `speaknspell_mitch_int8.onnx` применено **безопасное динамическое квантование**:
+`speaknspell_mitch_int8.onnx` uses **safe dynamic quantization**:
 
-- Линейные слои (`MatMul` / `Gemm`) переведены в INT8.
-- Свёрточные слои вокодера HiFi-GAN оставлены в FP32, чтобы исключить высокочастотный звон и деградацию тембра.
+- Linear layers (`MatMul` / `Gemm`) are quantized to INT8.
+- HiFi-GAN vocoder convolutional layers remain in FP32 to prevent high-frequency ringing and timbre degradation.
 
-На контрольных прогонах (`test_fp32_clean.wav` — 7.13 с vs `test_int8_clean.wav` — 7.17 с) расхождение по звучанию и тембральному балансу минимально и практически неразличимо на слух, особенно после прохождения через DSP-цепочку.
+In A/B benchmark runs (`test_fp32_clean.wav` — 7.13 s vs. `test_int8_clean.wav` — 7.17 s), tonal and acoustic differences are negligible and virtually indistinguishable by ear, especially after passing through the DSP chain.
 
-## Быстрый старт
+## Quick Start
 
-### 1. Через Piper CLI
+### 1. Piper CLI
 
-Положите `speaknspell_mitch_int8.onnx` и `speaknspell_mitch_int8.onnx.json` в одну папку:
+Place `speaknspell_mitch_int8.onnx` and `speaknspell_mitch_int8.onnx.json` in the same directory:
 
 ```bash
 echo "Hello, welcome to Speak and Spell Neural." | piper \
@@ -65,7 +95,16 @@ echo "Hello, welcome to Speak and Spell Neural." | piper \
   --output_file output.wav
 ```
 
-### 2. Через Python (`piper-tts`)
+For experimental industrial / drone sound design (native phoneme stretching directly in the neural model, without DAW time-stretch artifacts):
+
+```bash
+echo "Apologize." | piper \
+  --model models/speaknspell_mitch_int8.onnx \
+  --length_scale 4.0 \
+  --output_file apologize_drone.wav
+```
+
+### 2. Python (`piper-tts`)
 
 ```python
 import wave
@@ -86,25 +125,26 @@ with wave.open("output.wav", "wb") as wav_file:
     )
 ```
 
-### Подстройка характера речи
+### Voice Character Tuning
 
-| Параметр | По умолчанию | Эффект при изменении |
+| Parameter | Default | Effect |
 | :--- | :---: | :--- |
-| `length_scale` | `1.0` | `1.15–1.30` — более медленная, отчётливая дикция «игрушки»; `< 1.0` — ускорение речи |
-| `noise_scale` | `0.667` | `0.30–0.45` — более ровная, механическая подача с минимумом вариативности |
-| `noise_w` | `0.8` | `0.30–0.50` — более равномерные длительности фонем (сильнее «роботизация») |
+| `length_scale` | `1.0` | `1.15–1.30` — slower, crisper "toy" articulation; `3.0–4.0` — extreme slow-motion robotic drone for sound design; `< 1.0` — faster speech |
+| `noise_scale` | `0.667` | `0.30–0.45` — flatter, more mechanical delivery with minimal pitch/timbre variation |
+| `noise_w` | `0.8` | `0.30–0.50` — more uniform phoneme durations (stronger robotic cadence) |
 
-## Связка с DSP (TMS5100) и VST3
+## DSP Pairing (TMS5100) & VST3
 
-Модель намеренно обучена выдавать **чистый сигнал 22 050 Гц** без запечённых искажений динамика — это даёт гибкость в продакшене:
+The model is intentionally trained to output a **clean 22,050 Hz signal** without baked-in speaker distortion for maximum production flexibility:
 
-1. **Синтез (NN):** ONNX Runtime генерирует чистую речь по тексту (ориентир производительности в пайплайне — **~140 мс**).
-2. **Постобработка (DSP):** отдельный модуль эмуляции **TMS5100** и корпуса динамика (ориентир — **~9 мс**, выход 44 100 Гц / 16-bit в DAW) добавляет характерный полосовой окрас, резонанс и винтажную текстуру.
-3. **Интеграция:** связка упакована в оффлайн **VST3-плагин** для DAW и мобильную оболочку **SPEAK & SPELL NEURAL**.
+1. **Neural synthesis (NN):** ONNX Runtime generates clean speech from text (pipeline reference latency: **~140 ms**).
+2. **Post-processing (DSP):** A dedicated **TMS5100** chip and speaker-enclosure emulation stage (reference latency: **~9 ms**, 44,100 Hz / 16-bit output in DAW) adds the signature bandpass coloration, resonance, and vintage grit.
+3. **Integration:** The full chain is packaged into an offline **VST3 plugin** for DAWs and the **SPEAK & SPELL NEURAL** mobile wrapper.
 
-## Ограничения и заметки
+## Limitations & Notes
 
-- **Язык:** модель обучена на английских фонемах `espeak` (`en-us`). Кириллица напрямую не поддерживается — для нестандартных слов, имён собственных или сленга лучше подбирать фонетическое написание латиницей.
-- **Пунктуация:** запятые, точки и вопросительные знаки реально влияют на паузы и контур интонации.
-- **Дисклеймер:** проект является независимой фанатской разработкой и не аффилирован с Texas Instruments.
-- **Автор:** [apologize-raw](https://github.com/Apologize-raw)
+- **Language:** Trained on `espeak` English phonemes (`en-us`). Cyrillic is not natively supported — for non-standard words, proper nouns, or slang, use phonetic Latin spelling.
+- **Punctuation:** Commas, periods, and question marks actively shape pauses and intonation contours.
+- **Disclaimer:** Texas Instruments and Speak & Spell are trademarks of Texas Instruments Incorporated. This is an independent, unofficial fan and research project not affiliated with or endorsed by Texas Instruments.
+- **License:** [MIT](LICENSE)
+- **Author:** [Apologize-raw](https://github.com/Apologize-raw)
