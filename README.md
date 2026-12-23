@@ -20,7 +20,7 @@ tags:
 
 [Русская версия (README_RU.md)](README_RU.md)
 
-*Built for the industrial/nu-metal project **Apologize** (@Apologize_raw).*
+*Built for the industrial/nu-metal project **Apologize** ([@Apologize_raw](https://t.me/Apologize_Raw)).*
 
 An offline neural Text-to-Speech (TTS) model built on **Piper VITS**, recreating the timbre and cadence of the original **Texas Instruments Speak & Spell** speech synthesizer (Mitch voice / original English cartridges). Unlike ROM emulators or sample libraries, this model synthesizes **arbitrary English text**, including words outside the original hardware vocabulary.
 
@@ -149,4 +149,4 @@ The model is intentionally trained to output a **clean 22,050 Hz signal** withou
 - **Punctuation:** Commas, periods, and question marks actively shape pauses and intonation contours.
 - **Disclaimer:** Texas Instruments and Speak & Spell are trademarks of Texas Instruments Incorporated. This is an independent, unofficial fan and research project not affiliated with or endorsed by Texas Instruments.
 - **License:** [MIT](LICENSE)
-- **Author:** [Apologize-raw](https://github.com/Apologize-raw) (`@Apologize_raw`)
+- **Author:** [Apologize-raw](https://github.com/Apologize-raw) (`[@Apologize_raw](https://t.me/Apologize_Raw)`)

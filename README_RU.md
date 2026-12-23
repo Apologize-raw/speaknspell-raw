@@ -2,7 +2,7 @@
 
 [English version (README.md)](README.md)
 
-*Built for the industrial/nu-metal project **Apologize** (@Apologize_raw).*
+*Built for the industrial/nu-metal project **Apologize** ([@Apologize_raw](https://t.me/Apologize_Raw)).*
 
 Оффлайн-нейросетевая модель синтеза речи (TTS) на базе **Piper VITS**, воспроизводящая тембр и интонацию оригинального синтезатора речи **Texas Instruments Speak & Spell** (голос Mitch / оригинальные англоязычные картриджи). В отличие от ROM-эмуляторов и сэмплерных библиотек, модель озвучивает **произвольный английский текст**, включая слова вне оригинального словаря устройства.
 
@@ -121,4 +121,4 @@ with wave.open("output.wav", "wb") as wav_file:
 - **Пунктуация:** запятые, точки и вопросительные знаки реально влияют на паузы и контур интонации.
 - **Дисклеймер:** Texas Instruments и Speak & Spell являются товарными знаками Texas Instruments Incorporated. Проект является независимой фанатской и исследовательской разработкой и не аффилирован с Texas Instruments.
 - **Лицензия:** [MIT](LICENSE)
-- **Автор:** [Apologize-raw](https://github.com/Apologize-raw) (`@Apologize_raw`)
+- **Автор:** [Apologize-raw](https://github.com/Apologize-raw) (`[@Apologize_raw](https://t.me/Apologize_Raw)`)
